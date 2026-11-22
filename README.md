@@ -64,8 +64,11 @@
   ```
 - **Преобразование таблицы вопросов из CSV в JSON:**
   ```bash
-  py scripts/convert_questions.py data/questions.csv data/questions.json
+  py scripts/convert_questions.py
   ```
+  по умолчанию скрипт ищет CSV-файл в `data/questions.csv` и сохраняет JSON в `data/questions.json`.
+
+  Можно указать свои пути через аргументы `--csv-path` и `--json-path`.
 
 ## Используемые технологии
 
