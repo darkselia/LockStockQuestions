@@ -13,7 +13,15 @@ const hasContentSlot = computed(() => Boolean(slots.content));
 </script>
 
 <template>
-  <section class="card">
+  <section class="card seasonal-hero">
+    <div class="seasonal-hero-decor" aria-hidden="true">
+      <span class="seasonal-hero-corner seasonal-hero-corner--left" />
+      <span class="seasonal-hero-corner seasonal-hero-corner--right" />
+      <span class="seasonal-star seasonal-star--top-left" />
+      <span class="seasonal-star seasonal-star--top-right" />
+      <span class="seasonal-star seasonal-star--bottom-left" />
+      <span class="seasonal-star seasonal-star--bottom-right" />
+    </div>
     <div class="card-text">
       <p class="card-eyebrow">
         {{ eyebrow }}
