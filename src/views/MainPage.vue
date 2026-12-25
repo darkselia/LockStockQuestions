@@ -148,48 +148,50 @@ function handleRandom(type: 'episode' | 'question') {
       </div>
     </Card>
 
-    <section class="content-wrapper">
-      <section id="episodes" class="episodes-block">
-        <div class="episodes-header">
-          <div>
-            <h2>Выпуски</h2>
-            <p>Выберите номер, чтобы открыть вопросы конкретного выпуска шоу. </p>
+    <div class="seasonal-episodes">
+      <section class="content-wrapper">
+        <section id="episodes" class="episodes-block">
+          <div class="episodes-header">
+            <div>
+              <h2>Выпуски</h2>
+              <p>Выберите номер, чтобы открыть вопросы конкретного выпуска шоу. </p>
+            </div>
+            <div class="random-buttons">
+              <v-btn
+                prepend-icon="mdi-dice-multiple"
+                color="primary"
+                variant="flat"
+                density="comfortable"
+                @click="handleRandom('episode')"
+              >
+                Случайный выпуск
+              </v-btn>
+              <v-btn
+                prepend-icon="mdi-help-circle-outline"
+                color="primary-darken-1"
+                variant="flat"
+                density="comfortable"
+                @click="handleRandom('question')"
+              >
+                Случайный вопрос
+              </v-btn>
+            </div>
           </div>
-          <div class="random-buttons">
-            <v-btn
-              prepend-icon="mdi-dice-multiple"
-              color="primary"
-              variant="flat"
-              density="comfortable"
-              @click="handleRandom('episode')"
-            >
-              Случайный выпуск
-            </v-btn>
-            <v-btn
-              prepend-icon="mdi-help-circle-outline"
-              color="primary-darken-1"
-              variant="flat"
-              density="comfortable"
-              @click="handleRandom('question')"
-            >
-              Случайный вопрос
-            </v-btn>
-          </div>
-        </div>
 
-        <div class="episode-grid">
-          <RouterLink
-            v-for="episode in episodeSummaries"
-            :key="episode.id"
-            :to="{ name: 'episode', params: { id: episode.id } }"
-            class="episode-card"
-          >
-            <span class="episode-number">{{ episode.id }}</span>
-            <span class="episode-count">{{ episode.questionCount }} вопросов</span>
-          </RouterLink>
-        </div>
+          <div class="episode-grid">
+            <RouterLink
+              v-for="episode in episodeSummaries"
+              :key="episode.id"
+              :to="{ name: 'episode', params: { id: episode.id } }"
+              class="episode-card"
+            >
+              <span class="episode-number">{{ episode.id }}</span>
+              <span class="episode-count">{{ episode.questionCount }} вопросов</span>
+            </RouterLink>
+          </div>
+        </section>
       </section>
-    </section>
+    </div>
   </section>
 </template>
 

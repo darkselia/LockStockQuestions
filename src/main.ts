@@ -6,6 +6,7 @@ import router from './router';
 import { SITE_ORIGIN } from '@/constants/seo';
 import '@mdi/font/css/materialdesignicons.css';
 import '@/assets/site.css';
+import '@/assets/new-year.css';
 
 import 'vuetify/styles';
 import { createVuetify } from 'vuetify';

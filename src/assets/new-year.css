@@ -1,0 +1,131 @@
+/* Decorative layer — no changes to Vuetify's base palettes. */
+.new-year-theme {
+  --seasonal-snow-color: #fff4df;
+  --seasonal-star-color: #eac17f;
+}
+
+.new-year-theme.v-theme--myCustomLightTheme {
+  --seasonal-snow-color: #819bad;
+  --seasonal-star-color: #a56d24;
+}
+
+.seasonal-hero-decor {
+  display: none;
+}
+
+.new-year-theme .seasonal-hero-decor {
+  position: absolute;
+  display: block;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.seasonal-hero-corner {
+  position: absolute;
+  top: 2px;
+  width: clamp(145px, 15vw, 230px);
+  aspect-ratio: 3 / 2;
+  background: url('./seasonal/corner.webp') top left / contain no-repeat;
+}
+
+.seasonal-hero-corner--left {
+  left: 2px;
+}
+
+.seasonal-hero-corner--right {
+  right: 2px;
+  transform: scaleX(-1);
+}
+
+.seasonal-star {
+  position: absolute;
+  width: 14px;
+  aspect-ratio: 1;
+  background: var(--seasonal-star-color);
+  clip-path: polygon(50% 0%, 57% 43%, 100% 50%, 57% 57%, 50% 100%, 43% 57%, 0% 50%, 43% 43%);
+  opacity: 0.82;
+}
+
+.seasonal-star--top-left {
+  top: 22px;
+  left: clamp(158px, 17vw, 250px);
+}
+
+.seasonal-star--top-right {
+  top: 37px;
+  right: clamp(158px, 17vw, 250px);
+  width: 11px;
+}
+
+.seasonal-star--bottom-left {
+  bottom: 20px;
+  left: 36px;
+}
+
+.seasonal-star--bottom-right {
+  bottom: 20px;
+  right: 36px;
+}
+
+.seasonal-episodes {
+  position: relative;
+}
+
+@media (min-width: 1200px) {
+  .new-year-theme .seasonal-episodes::before,
+  .new-year-theme .seasonal-episodes::after {
+    position: absolute;
+    content: '';
+    top: 2px;
+    width: min(142px, calc((100% - 1000px) / 2 - 12px));
+    aspect-ratio: 2 / 1;
+    background: url('./seasonal/sprig.webp') center / contain no-repeat;
+    pointer-events: none;
+  }
+
+  .new-year-theme .seasonal-episodes::before {
+    left: 0;
+  }
+
+  .new-year-theme .seasonal-episodes::after {
+    right: 0;
+    transform: scaleX(-1);
+  }
+}
+
+@media (max-width: 720px) {
+  .new-year-theme .seasonal-hero {
+    padding-top: 70px;
+  }
+
+  .seasonal-hero-corner {
+    width: 92px;
+  }
+
+  .seasonal-star--top-left {
+    top: 17px;
+    left: 103px;
+    width: 9px;
+  }
+
+  .seasonal-star--top-right {
+    top: 57px;
+    right: 18px;
+    width: 8px;
+  }
+
+  .seasonal-star--bottom-left,
+  .seasonal-star--bottom-right {
+    width: 9px;
+    bottom: 16px;
+  }
+
+  .seasonal-star--bottom-left {
+    left: 18px;
+  }
+
+  .seasonal-star--bottom-right {
+    right: 18px;
+  }
+}
