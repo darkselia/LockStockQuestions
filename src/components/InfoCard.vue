@@ -13,7 +13,7 @@ const hasContentSlot = computed(() => Boolean(slots.content));
 </script>
 
 <template>
-  <section class="card seasonal-hero">
+  <section class="card">
     <div class="seasonal-hero-decor" aria-hidden="true">
       <span class="seasonal-hero-corner seasonal-hero-corner--left" />
       <span class="seasonal-hero-corner seasonal-hero-corner--right" />
@@ -134,6 +134,105 @@ const hasContentSlot = computed(() => Boolean(slots.content));
 
   .card-title {
     font-size: clamp(2rem, 10vw, 3rem);
+  }
+}
+
+.new-year-theme.v-theme--newYearLightTheme .card {
+  box-shadow: 0 18px 38px rgba(68, 43, 15, 0.19);
+}
+
+.seasonal-hero-decor {
+  display: none;
+}
+
+.new-year-theme .seasonal-hero-decor {
+  position: absolute;
+  display: block;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.seasonal-hero-corner {
+  position: absolute;
+  top: 2px;
+  width: clamp(145px, 15vw, 230px);
+  aspect-ratio: 3 / 2;
+  background: url('../assets/seasonal/corner.webp') top left / contain no-repeat;
+}
+
+.seasonal-hero-corner--left {
+  left: 2px;
+}
+
+.seasonal-hero-corner--right {
+  right: 2px;
+  transform: scaleX(-1);
+}
+
+.seasonal-star {
+  position: absolute;
+  width: 14px;
+  aspect-ratio: 1;
+  background: rgb(var(--v-theme-seasonal-star));
+  clip-path: var(--seasonal-star-shape);
+  opacity: 0.82;
+}
+
+.seasonal-star--top-left {
+  top: 22px;
+  left: clamp(158px, 17vw, 250px);
+}
+
+.seasonal-star--top-right {
+  top: 37px;
+  right: clamp(158px, 17vw, 250px);
+  width: 11px;
+}
+
+.seasonal-star--bottom-left {
+  bottom: 20px;
+  left: 36px;
+}
+
+.seasonal-star--bottom-right {
+  bottom: 20px;
+  right: 36px;
+}
+
+@media (max-width: 720px) {
+  .new-year-theme .card {
+    padding-top: 70px;
+  }
+
+  .seasonal-hero-corner {
+    width: 92px;
+  }
+
+  .seasonal-star--top-left {
+    top: 17px;
+    left: 103px;
+    width: 9px;
+  }
+
+  .seasonal-star--top-right {
+    top: 57px;
+    right: 18px;
+    width: 8px;
+  }
+
+  .seasonal-star--bottom-left,
+  .seasonal-star--bottom-right {
+    width: 9px;
+    bottom: 16px;
+  }
+
+  .seasonal-star--bottom-left {
+    left: 18px;
+  }
+
+  .seasonal-star--bottom-right {
+    right: 18px;
   }
 }
 </style>

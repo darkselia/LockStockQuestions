@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { RouterView } from 'vue-router';
+import { useTheme } from 'vuetify';
 import AppBar from '@/components/AppBar.vue';
 import PageFooter from '@/components/PageFooter.vue';
 import SiteMigrationNotice from '@/components/SiteMigrationNotice.vue';
@@ -12,6 +13,22 @@ defineProps<{ migrationTarget: string | null }>();
 
 const mode = import.meta.env.VITE_NEW_YEAR_THEME;
 const newYear = ref(isNewYearEnabled(new Date(), mode));
+const isLightTheme = ref(localStorage.getItem('lockstock-theme') === 'myCustomLightTheme');
+const theme = useTheme();
+const themeName = computed(() => {
+  if (newYear.value) {
+    return isLightTheme.value ? 'newYearLightTheme' : 'newYearGoldTheme';
+  }
+  return isLightTheme.value ? 'myCustomLightTheme' : 'myCustomGoldTheme';
+});
+
+watch(themeName, name => theme.change(name), { immediate: true });
+
+function toggleTheme() {
+  isLightTheme.value = !isLightTheme.value;
+  localStorage.setItem('lockstock-theme', isLightTheme.value ? 'myCustomLightTheme' : 'myCustomGoldTheme');
+}
+
 let seasonTimer: number | undefined;
 
 onMounted(() => {
@@ -31,7 +48,7 @@ onBeforeUnmount(() => {
   <v-app :class="{ 'new-year-theme': newYear }">
     <SiteMigrationNotice v-if="migrationTarget" :target-url="migrationTarget" />
     <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
-    <AppBar />
+    <AppBar :is-light-theme="isLightTheme" @toggle-theme="toggleTheme" />
     <Garland v-if="newYear" />
     <Snowfall v-if="newYear" />
     <v-main id="main-content" tag="main">
@@ -41,4 +58,8 @@ onBeforeUnmount(() => {
   </v-app>
 </template>
 
-<style></style>
+<style>
+.new-year-theme {
+  --seasonal-star-shape: polygon(50% 0%, 57% 43%, 100% 50%, 57% 57%, 50% 100%, 43% 57%, 0% 50%, 43% 43%);
+}
+</style>

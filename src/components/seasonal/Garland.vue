@@ -1,4 +1,6 @@
 <script setup lang="ts">
+defineOptions({ name: 'SeasonalGarland' });
+
 const bulbOffsets = [
   { left: '9%', top: '4px', angle: '-15deg' },
   { left: '29%', top: '9px', angle: '-7deg' },
@@ -12,7 +14,7 @@ function bulbStyle(segment: number, index: number, offset: typeof bulbOffsets[nu
     '--bulb-left': offset.left,
     '--bulb-top': offset.top,
     '--bulb-angle': offset.angle,
-    '--twinkle-delay': `-${(segment * 3 + index * 7) % 13}s`,
+    '--twinkle-delay': `-${((segment * 3) + (index * 7)) % 13}s`,
     '--bulb-color': (segment + index) % 3 === 0 ? '#edaa48' : '#ffdf8c',
   };
 }
@@ -24,8 +26,8 @@ function bulbStyle(segment: number, index: number, offset: typeof bulbOffsets[nu
       <span
         v-for="(offset, index) in bulbOffsets"
         :key="index"
-        class="garland-bulb"
         :style="bulbStyle(segment, index, offset)"
+        class="garland-bulb"
       />
     </div>
   </div>

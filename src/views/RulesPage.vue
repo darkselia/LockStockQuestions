@@ -1,8 +1,9 @@
 <script setup lang="ts">
 /* eslint-disable max-len */
-import { computed, ref, onMounted, nextTick } from 'vue';
+import { computed, nextTick, onMounted, ref } from 'vue';
 import { useDisplay } from 'vuetify';
 import TableOfContents from '@/components/TableOfContents.vue';
+import SeasonalHeader from '@/components/seasonal/SeasonalHeader.vue';
 import { useSeoMeta } from '@/composables/useSeoMeta';
 
 useSeoMeta({
@@ -159,14 +160,14 @@ function handleTocSelect(id: string) {
     </aside>
 
     <main class="rules-page-main">
-      <header class="rules-header">
+      <SeasonalHeader class="rules-header" variant="rules">
         <h1 class="rules-title">
           «Лок Сток»
         </h1>
         <p class="rules-subtitle">
           — интеллектуальное шоу, в котором логика, интуиция и блеф важны не меньше, чем точный ответ.
         </p>
-      </header>
+      </SeasonalHeader>
 
       <details v-if="!isDesktop" ref="mobileToc" class="rules-mobile-toc">
         <summary class="rules-mobile-toc-summary">
@@ -189,7 +190,7 @@ function handleTocSelect(id: string) {
           :id="block.id"
           class="rules-card"
         >
-          <h2 class="rules-section-title">
+          <h2 :class="{ 'seasonal-rules-title': block.id === 'game-rules' }" class="rules-section-title">
             {{ block.title }}
           </h2>
 
@@ -463,5 +464,16 @@ function handleTocSelect(id: string) {
     gap: 24px;
     padding: 24px 16px 48px;
   }
+}
+
+.new-year-theme .seasonal-rules-title::after {
+  content: '';
+  display: inline-block;
+  margin-left: 12px;
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+  background: rgb(var(--v-theme-seasonal-star));
+  clip-path: var(--seasonal-star-shape);
 }
 </style>

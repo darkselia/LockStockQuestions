@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router';
 import type { QuestionRecord } from '@/types/types';
 import { useQuestionsStore } from '@/stores/questions';
 import DetailItem from '@/components/DetailItem.vue';
+import SeasonalHeader from '@/components/seasonal/SeasonalHeader.vue';
 import { useSeoMeta } from '@/composables/useSeoMeta.ts';
 import { buildAbsoluteUrl } from '@/constants/seo.ts';
 import { useDisplay } from 'vuetify';
@@ -160,7 +161,7 @@ onMounted(() => {
   </v-alert>
 
   <section class="page-shell">
-    <header class="page-header">
+    <SeasonalHeader class="page-header" variant="episode">
       <p class="eyebrow">
         Выпуск
       </p>
@@ -168,7 +169,7 @@ onMounted(() => {
       <p class="subtitle">
         Вопросы, подсказки и ответы из фанатского хранилища «Лок Сток»
       </p>
-    </header>
+    </SeasonalHeader>
 
     <div v-if="!questions.length" class="empty-state">
       <p>Для выпуска № {{ episodeId }} вопросов не загружено.</p>

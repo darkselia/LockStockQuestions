@@ -84,7 +84,12 @@
 - `true` — включить независимо от даты;
 - `false` — полностью отключить.
 
-Локальный предпросмотр: `VITE_NEW_YEAR_THEME=true npm run dev` (bash).
+Для локального предпросмотра вне сезона можно включить оформление при запуске Vite.
+
+- Bash: `VITE_NEW_YEAR_THEME=true npm run dev`.
+- PowerShell: `$env:VITE_NEW_YEAR_THEME = 'true'; npm run dev`. После предпросмотра
+  удалите переменную из текущей сессии командой `Remove-Item Env:VITE_NEW_YEAR_THEME`.
+
 Проверка правил сезона: `node --test tests/new-year.test.mjs` (Node.js 24).
 
 ## Используемые технологии

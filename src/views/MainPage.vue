@@ -72,16 +72,16 @@ useStructuredData('home-item-list', () => {
 
 function handleRandom(type: 'episode' | 'question') {
   const list = episodeSummaries.value;
-  if (!list.length) {
+  const choice = list[Math.floor(Math.random() * list.length)];
+  if (!choice) {
     return;
   }
-  const choice: any = list[Math.floor(Math.random() * list.length)];
   if (type === 'episode') {
-    void router.push({ name: 'episode', params: { id: choice?.id } });
+    void router.push({ name: 'episode', params: { id: choice.id } });
     return;
   }
   if (type === 'question') {
-    const questions = questionsStore.getByVideo(choice?.id);
+    const questions = questionsStore.getByVideo(choice.id);
     if (!questions || !questions.length) {
       return;
     }
@@ -91,7 +91,7 @@ function handleRandom(type: 'episode' | 'question') {
     }
     void router.push({
       name: 'episode',
-      params: { id: choice?.id },
+      params: { id: choice.id },
       query: { questions: String(questionChoice['question-id']) },
     });
     return;
@@ -324,7 +324,9 @@ function handleRandom(type: 'episode' | 'question') {
   gap: 2px;
   text-decoration: none;
   color: rgb(var(--v-theme-on-surface));
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18), inset 0 0 0 5px rgb(var(--v-theme-background)), inset 0 0 0 6px rgba(var(--v-theme-primary), 0.16);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18),
+  inset 0 0 0 5px rgb(var(--v-theme-background)),
+  inset 0 0 0 6px rgba(var(--v-theme-primary), 0.16);
   transition: all 0.3s ease;
 }
 
@@ -352,6 +354,39 @@ function handleRandom(type: 'episode' | 'question') {
 
   .episodes-block {
     padding: 24px;
+  }
+}
+
+.seasonal-episodes {
+  position: relative;
+}
+
+@media (min-width: 1200px) {
+  .new-year-theme .seasonal-episodes::before,
+  .new-year-theme .seasonal-episodes::after {
+    position: absolute;
+    content: '';
+    top: 2px;
+    width: min(142px, calc((100% - 1000px) / 2 - 12px));
+    aspect-ratio: 1.6;
+    background: url('../assets/seasonal/sprig.webp') center / contain no-repeat;
+    pointer-events: none;
+  }
+
+  .new-year-theme .seasonal-episodes::before {
+    left: 0;
+  }
+
+  .new-year-theme .seasonal-episodes::after {
+    right: 0;
+    transform: scaleX(-1);
+  }
+}
+
+@media (max-width: 720px) {
+  .new-year-theme .episodes-header h2 {
+    background: url('../assets/seasonal/sprig.webp') right center / 72px auto no-repeat;
+    padding-right: 76px;
   }
 }
 </style>
