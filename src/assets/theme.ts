@@ -1,6 +1,6 @@
 import type { ThemeDefinition } from 'vuetify';
 
-export const myCustomLightTheme: ThemeDefinition = {
+const myCustomLightTheme: ThemeDefinition = {
   dark: false,
   colors: {
     background: '#F2EBDD',
@@ -40,7 +40,7 @@ export const myCustomLightTheme: ThemeDefinition = {
   },
 };
 
-export const myCustomGoldTheme: ThemeDefinition = {
+const myCustomGoldTheme: ThemeDefinition = {
   dark: true,
   colors: {
     background: '#151515',
@@ -78,4 +78,52 @@ export const myCustomGoldTheme: ThemeDefinition = {
     'pressed-opacity': 0.22,
     'dragged-opacity': 0.08,
   },
+};
+
+const newYearLightTheme: ThemeDefinition = {
+  ...myCustomLightTheme,
+  colors: {
+    ...myCustomLightTheme.colors,
+    background: '#D8DFD6',
+    'on-background': '#243229',
+    surface: '#EDF4EC',
+    'on-surface': '#223229',
+    'surface-variant': '#D0E1D2',
+    'on-surface-variant': '#415448',
+    primary: '#2D5C43',
+    'primary-lighten-1': '#326346',
+    'primary-darken-1': '#822830',
+    'on-primary': '#F4F9F3',
+    'on-primary-darken-1': '#F4F9F3',
+    secondary: '#3E594A',
+    'secondary-lighten-1': '#526956',
+    'secondary-darken-1': '#2D4136',
+    'on-secondary': '#FFFDF8',
+    error: '#8A2826',
+    'seasonal-snow': '#6688A4',
+    'seasonal-star': '#A56D24',
+  },
+};
+
+const newYearGoldTheme: ThemeDefinition = {
+  ...myCustomGoldTheme,
+  colors: {
+    ...myCustomGoldTheme.colors,
+    background: '#111B17',
+    surface: '#1C2822',
+    'surface-variant': '#2B3A31',
+    primary: '#DCAE68',
+    'primary-lighten-1': '#F4D59E',
+    'primary-darken-1': '#822830',
+    error: '#FF9F91',
+    'seasonal-snow': '#FFF4DF',
+    'seasonal-star': '#EAC17F',
+  },
+};
+
+export const themes = {
+  myCustomLightTheme,
+  myCustomGoldTheme,
+  newYearLightTheme,
+  newYearGoldTheme,
 };

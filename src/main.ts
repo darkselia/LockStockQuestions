@@ -12,7 +12,7 @@ import { createVuetify } from 'vuetify';
 import * as components from 'vuetify/components';
 import * as directives from 'vuetify/directives';
 
-import { myCustomGoldTheme, myCustomLightTheme } from '@/assets/theme';
+import { themes } from '@/assets/theme';
 import { ru } from 'vuetify/locale';
 
 const { hostname, pathname, search, hash } = window.location;
@@ -30,15 +30,12 @@ if (hostname !== siteUrl.hostname && ![
   migrationTarget = `${siteUrl.origin}${route}${search}${hash}`;
 }
 
-const savedTheme = localStorage.getItem('lockstock-theme');
-const initialTheme = savedTheme === 'myCustomLightTheme' ? savedTheme : 'myCustomGoldTheme';
-
 const vuetify = createVuetify({
   components,
   directives,
   theme: {
-    defaultTheme: initialTheme,
-    themes: { myCustomGoldTheme, myCustomLightTheme },
+    defaultTheme: 'myCustomGoldTheme',
+    themes,
   },
   locale: {
     locale: 'ru',

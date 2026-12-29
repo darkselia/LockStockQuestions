@@ -1,19 +1,14 @@
 <script lang="ts" setup>
 import { computed, onMounted, ref } from 'vue';
-import { useDisplay, useTheme } from 'vuetify';
+import { useDisplay } from 'vuetify';
+
+const props = defineProps<{ isLightTheme: boolean }>();
+const emit = defineEmits<{ 'toggle-theme': [] }>();
 
 const { smAndUp } = useDisplay();
-const theme = useTheme();
 const isMenuOpen = ref(false);
-const isLightTheme = computed(() => theme.global.name.value === 'myCustomLightTheme');
-const themeButtonLabel = computed(() => isLightTheme.value ? 'Включить тёмную тему' : 'Включить светлую тему');
-const themeButtonIcon = computed(() => isLightTheme.value ? 'mdi-weather-night' : 'mdi-white-balance-sunny');
-
-function toggleTheme() {
-  const nextTheme = isLightTheme.value ? 'myCustomGoldTheme' : 'myCustomLightTheme';
-  theme.global.name.value = nextTheme;
-  localStorage.setItem('lockstock-theme', nextTheme);
-}
+const themeButtonLabel = computed(() => props.isLightTheme ? 'Включить тёмную тему' : 'Включить светлую тему');
+const themeButtonIcon = computed(() => props.isLightTheme ? 'mdi-weather-night' : 'mdi-white-balance-sunny');
 
 onMounted(() => {
   setTimeout(() => {
@@ -79,7 +74,7 @@ onMounted(() => {
         color="primary-lighten-1"
         variant="text"
         class="theme-toggle"
-        @click="toggleTheme"
+        @click="emit('toggle-theme')"
       />
     </template>
   </v-app-bar>
