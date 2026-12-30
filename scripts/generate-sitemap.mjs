@@ -23,7 +23,7 @@ function readEpisodeIds() {
     const raw = fs.readFileSync(questionsPath, 'utf-8');
     const data = JSON.parse(raw);
     return Object.keys(data ?? {});
-  } catch (e) {
+  } catch {
     console.warn('Не удалось прочитать data/questions.json. В карту сайта попадут только статические маршруты.');
     return [];
   }
@@ -32,13 +32,20 @@ function readEpisodeIds() {
 function buildUrlEntry(route) {
   const url = `${siteOrigin}${route}`;
   const lastmod = new Date().toISOString();
-  return `    <url>\n      <loc>${url}</loc>\n      <lastmod>${lastmod}</lastmod>\n      <changefreq>weekly</changefreq>\n      <priority>${route === '/' ? '1.0' : '0.8'}</priority>\n    </url>`;
+  return `    <url>
+      <loc>${url}</loc>
+      <lastmod>${lastmod}</lastmod>
+      <changefreq>weekly</changefreq>
+      <priority>${route === '/' ? '1.0' : '0.8'}</priority>
+    </url>`;
 }
 
 function generateSitemap() {
   const episodeIds = readEpisodeIds();
   const episodeRoutes = episodeIds.map(id => `/episode/${id}`);
-  const routes = [...new Set([ ...staticRoutes, ...episodeRoutes ])]
+  const { collections } = JSON.parse(fs.readFileSync(path.join(dataDir, 'collections.json'), 'utf-8'));
+  const collectionRoutes = Object.keys(collections).map(id => `/collection/${id}`);
+  const routes = [...new Set([ ...staticRoutes, ...episodeRoutes, ...collectionRoutes ])]
     .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
 
   const body = routes.map(buildUrlEntry).join('\n');
