@@ -181,7 +181,7 @@ onMounted(() => {
   </v-alert>
 
   <section class="page-shell">
-    <SeasonalHeader class="page-header" :variant="isCollection ? 'collection' : 'episode'">
+    <SeasonalHeader :variant="isCollection ? 'collection' : 'episode'" class="page-header">
       <div v-if="isCollection" class="episode-title collection-heading">
         <h1>{{ collection?.title }}</h1>
         <ContentTags :tags="episodeTags" episode />

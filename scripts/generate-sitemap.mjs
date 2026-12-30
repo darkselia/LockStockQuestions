@@ -45,7 +45,13 @@ function generateSitemap() {
   const episodeRoutes = episodeIds.map(id => `/episode/${id}`);
   const { collections } = JSON.parse(fs.readFileSync(path.join(dataDir, 'collections.json'), 'utf-8'));
   const collectionRoutes = Object.keys(collections).map(id => `/collection/${id}`);
-  const routes = [...new Set([ ...staticRoutes, ...episodeRoutes, ...collectionRoutes ])]
+  const routes = [
+    ...new Set([
+      ...staticRoutes,
+      ...episodeRoutes,
+      ...collectionRoutes,
+    ]),
+  ]
     .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
 
   const body = routes.map(buildUrlEntry).join('\n');

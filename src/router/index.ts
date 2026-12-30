@@ -1,5 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router';
-import { loadEpisodePage, loadRulesPage, loadNotFoundPage } from './asyncViews';
+import { loadEpisodePage, loadNotFoundPage, loadRulesPage } from './asyncViews';
 import { useQuestionsStore } from '@/stores/questions';
 import MainPage from '@/views/MainPage.vue';
 
@@ -50,7 +50,7 @@ const router = createRouter({
   },
 });
 
-router.beforeEach(async(to) => {
+router.beforeEach(async to => {
   const questionsStore = useQuestionsStore();
   if (to.name === 'collection' && !Object.prototype.hasOwnProperty.call(questionsStore.collections, String(to.params.id))) {
     return '/404';

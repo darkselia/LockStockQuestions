@@ -134,6 +134,7 @@ async function main() {
 
         const videoId = parseIntSafe(row['video-id']);
         const questionId = parseIntSafe(row['question-id']);
+
         // Author questions are exported by the Python catalog converter.
         if (questionId !== null && normalizeText(row['video-id']) === null) {
           rowIndex++;

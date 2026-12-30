@@ -1,9 +1,8 @@
 import { defineStore } from 'pinia';
 import { computed, ref } from 'vue';
-import type { EpisodeMetadata, QuestionsByVideo, Tag } from '@/types/types';
+import type { EpisodeMetadata, QuestionRecord, QuestionsByVideo, Tag } from '@/types/types';
 import episodeMetadata from '../../data/episodes.json';
 import collectionData from '../../data/collections.json';
-import type { QuestionRecord } from '@/types/types';
 
 const QUESTIONS_JSON_URL = new URL('../../data/questions.json', import.meta.url);
 const episodes = episodeMetadata as Record<string, EpisodeMetadata>;
@@ -15,7 +14,7 @@ export const useQuestionsStore = defineStore('questions', () => {
   const episodeIds = computed(() => Object.keys(data.value ?? {}).sort((a, b) => Number(a) - Number(b)));
   const questionIndex = computed(() => {
     const index = new Map<number, { question: QuestionRecord; episodeId?: string }>();
-    for (const [episodeId, questions] of Object.entries(data.value ?? {})) {
+    for (const [ episodeId, questions ] of Object.entries(data.value ?? {})) {
       for (const question of questions) index.set(question['question-id'], { question, episodeId });
     }
     for (const question of Object.values(collectionData.authorQuestions) as QuestionRecord[]) {
