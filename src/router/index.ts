@@ -17,6 +17,11 @@ const router = createRouter({
       component: loadEpisodePage,
     },
     {
+      path: '/collection/:id',
+      name: 'collection',
+      component: loadEpisodePage,
+    },
+    {
       path: '/rules',
       name: 'rules',
       component: loadRulesPage,
@@ -38,18 +43,18 @@ const router = createRouter({
         behavior: 'smooth',
       };
     }
-    const isSameEpisode = to.name === 'episode' &&
-      from.name === 'episode' &&
-      to.params.id === from.params.id;
-    if (isSameEpisode) {
+    if (to.path === from.path) {
       return false;
     }
     return { left: 0, top: 0 };
   },
 });
 
-router.beforeEach(async() => {
+router.beforeEach(async(to) => {
   const questionsStore = useQuestionsStore();
+  if (to.name === 'collection' && !Object.prototype.hasOwnProperty.call(questionsStore.collections, String(to.params.id))) {
+    return '/404';
+  }
   if (questionsStore.allQuestions === null) {
     await questionsStore.loadQuestions();
   }

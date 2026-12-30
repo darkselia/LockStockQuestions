@@ -25,6 +25,7 @@ onMounted(() => {
     <v-list-item title="Хранилище вопросов «Лок Сток»" />
     <v-divider class="mb-2" color="rgb(var(--v-theme-primary-darken-1))" />
     <v-list-item :to="{ path: '/', hash: '#episodes' }" link title="Все выпуски" />
+    <v-list-item :to="{ path: '/', hash: '#collections' }" link title="Подборки" @click="isMenuOpen = false" />
     <v-list-item :to="{ name: 'rules' }" link title="Правила игры" />
   </v-navigation-drawer>
 
@@ -61,6 +62,9 @@ onMounted(() => {
       <div v-if="smAndUp" class="container">
         <v-btn :to="{ path: '/', hash: '#episodes' }" variant="text" color="primary-lighten-1">
           Все выпуски
+        </v-btn>
+        <v-btn :to="{ path: '/', hash: '#collections' }" variant="text" color="primary-lighten-1">
+          Подборки
         </v-btn>
         <v-btn :to="{ name: 'rules' }" variant="text" color="primary-lighten-1">
           Правила игры

@@ -74,7 +74,6 @@ function* parseCSVGenerator(text, delimiter = ';') {
 
   // last record
   if (inQuotes) {
-
     // tolerant close
     inQuotes = false;
   }
@@ -92,11 +91,6 @@ function buildQuestionObjectFromRow(header, rec) {
     obj[key] = val;
   }
   return obj;
-}
-
-function usageAndExit() {
-  console.error('Usage: node scripts/convert_questions.js [<csv_path> [<json_path> [<delimiter>]]]');
-  process.exit(2);
 }
 
 async function main() {
@@ -140,6 +134,11 @@ async function main() {
 
         const videoId = parseIntSafe(row['video-id']);
         const questionId = parseIntSafe(row['question-id']);
+        // Author questions are exported by the Python catalog converter.
+        if (questionId !== null && normalizeText(row['video-id']) === null) {
+          rowIndex++;
+          continue;
+        }
         if (videoId === null || questionId === null) {
           throw new Error('Row ' + rowIndex + ' is missing required numeric identifiers: ' + JSON.stringify(row));
         }
@@ -152,6 +151,14 @@ async function main() {
           answer: parseAnswer(row['answer']),
           'answer-comm': normalizeText(row['answer-comm']),
         };
+        const tags = [
+          ...new Set((row.tags || '').split('|').map(tag => tag.trim())
+            .filter(Boolean)),
+        ];
+        if (tags.some(tag => tag !== 'adult' && tag !== 'video')) {
+          throw new Error('Unknown question tag in row ' + rowIndex);
+        }
+        if (tags.length) questionRecord.tags = tags;
 
         if (!grouped[videoId]) grouped[videoId] = [];
         grouped[videoId].push(questionRecord);

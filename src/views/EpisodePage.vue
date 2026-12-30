@@ -4,10 +4,12 @@ import { useRoute, useRouter } from 'vue-router';
 import type { QuestionRecord } from '@/types/types';
 import { useQuestionsStore } from '@/stores/questions';
 import DetailItem from '@/components/DetailItem.vue';
+import ContentTags from '@/components/ContentTags.vue';
 import SeasonalHeader from '@/components/seasonal/SeasonalHeader.vue';
 import { useSeoMeta } from '@/composables/useSeoMeta.ts';
 import { buildAbsoluteUrl } from '@/constants/seo.ts';
 import { useDisplay } from 'vuetify';
+import { getEpisodeVideo } from '@/utils/episodeVideo';
 
 const route = useRoute();
 const router = useRouter();
@@ -15,13 +17,31 @@ const questionsStore = useQuestionsStore();
 const display = useDisplay();
 
 const episodeId = computed(() => String(route.params.id ?? ''));
-const questions = computed<QuestionRecord[]>(() => questionsStore.getByVideo(episodeId.value) ?? []);
+const isCollection = computed(() => route.name === 'collection');
+const collection = computed(() => questionsStore.collections[episodeId.value]);
+const questions = computed<QuestionRecord[]>(() => isCollection.value
+  ? questionsStore.getCollectionQuestions(episodeId.value)
+  : questionsStore.getByVideo(episodeId.value) ?? []);
+const episodeIndex = computed(() => isCollection.value ? -1 : questionsStore.episodeIds.indexOf(episodeId.value));
+const previousEpisode = computed(() => questionsStore.episodeIds[episodeIndex.value - 1]);
+const nextEpisode = computed(() => episodeIndex.value < 0
+  ? undefined
+  : questionsStore.episodeIds[episodeIndex.value + 1]);
+const episodeTags = computed(() => isCollection.value
+  ? questions.value.some(q => q.tags?.includes('adult')) ? ['adult' as const] : []
+  : questionsStore.getEpisodeTags(episodeId.value));
+const episodeVideo = computed(() => isCollection.value ? undefined : getEpisodeVideo(questionsStore.getEpisodeVideoUrl(episodeId.value)));
+const questionVideos = computed(() => Object.fromEntries(questions.value
+  .filter(question => question.tags?.includes('video'))
+  .map(question => [ question['question-id'], getEpisodeVideo(question.question.match(/https:\/\/[^\s)]+/)?.[0]) ])));
 const allowedIds = new Set(questions.value.map(q => String(q['question-id'])));
 
 useSeoMeta(() => ({
-  title: `Выпуск №${episodeId.value}: вопросы и ответы`,
-  description: `Вопросы, подсказки и ответы из выпуска №${episodeId.value} шоу «Лок Сток», собранные в фанатском хранилище.`,
-  canonical: buildAbsoluteUrl(`/episode/${episodeId.value}`),
+  title: isCollection.value ? collection.value?.title ?? 'Подборка' : `Выпуск №${episodeId.value}: вопросы и ответы`,
+  description: isCollection.value
+    ? `Вопросы и ответы из подборки «${collection.value?.title}».`
+    : `Вопросы, подсказки и ответы из выпуска №${episodeId.value} шоу «Лок Сток», собранные в фанатском хранилище.`,
+  canonical: buildAbsoluteUrl(route.path),
 }));
 
 
@@ -87,7 +107,7 @@ function syncQueryFromPanels(ids: string[]) {
     delete query.questions;
   }
   router
-    .replace({ name: 'episode', params: route.params, query })
+    .replace({ path: route.path, query })
     .catch(function() {
       return undefined;
     });
@@ -156,17 +176,48 @@ onMounted(() => {
     icon="mdi-information"
     variant="tonal"
   >
-    Если вы заметили ошибку в вопросе или хотите добавить свой, пожалуйста, напишите на почту внизу страницы
-    с указанием номера выпуска, номера вопроса и описанием ошибки.
+    Если заметили ошибку, пропущенную отметку или хотите добавить вопрос, напишите на почту внизу страницы.
+    {{ isCollection ? 'Укажите название подборки и ID вопроса.' : 'Укажите номер выпуска и номер вопроса, если он есть.' }}
   </v-alert>
 
   <section class="page-shell">
-    <SeasonalHeader class="page-header" variant="episode">
-      <p class="eyebrow">
-        Выпуск
-      </p>
-      <h1>№ {{ episodeId }}</h1>
-      <p class="subtitle">
+    <SeasonalHeader class="page-header" :variant="isCollection ? 'collection' : 'episode'">
+      <div v-if="isCollection" class="episode-title collection-heading">
+        <h1>{{ collection?.title }}</h1>
+        <ContentTags :tags="episodeTags" episode />
+      </div>
+      <div v-else class="episode-heading">
+        <v-btn
+          v-if="previousEpisode"
+          :to="{ name: 'episode', params: { id: previousEpisode } }"
+          :aria-label="'Предыдущий выпуск № ' + previousEpisode"
+          class="episode-nav episode-nav--previous"
+          prepend-icon="mdi-chevron-left"
+          variant="outlined"
+          color="primary"
+        >
+          № {{ previousEpisode }}
+        </v-btn>
+        <div class="episode-title">
+          <p class="eyebrow">
+            Выпуск
+          </p>
+          <h1>№ {{ episodeId }}</h1>
+          <ContentTags :tags="episodeTags" episode />
+        </div>
+        <v-btn
+          v-if="nextEpisode"
+          :to="{ name: 'episode', params: { id: nextEpisode } }"
+          :aria-label="'Следующий выпуск № ' + nextEpisode"
+          class="episode-nav episode-nav--next"
+          append-icon="mdi-chevron-right"
+          variant="outlined"
+          color="primary"
+        >
+          № {{ nextEpisode }}
+        </v-btn>
+      </div>
+      <p v-if="!isCollection" class="subtitle">
         Вопросы, подсказки и ответы из фанатского хранилища «Лок Сток»
       </p>
     </SeasonalHeader>
@@ -192,12 +243,31 @@ onMounted(() => {
         <v-expansion-panel-title>
           <div class="panel-title">
             <span class="panel-index">#{{ idx + 1 }}</span>
-            <span class="panel-question">{{ question.question }}</span>
+            <span class="panel-question">
+              <ContentTags :tags="question.tags ?? []" />
+              {{ question.question }}
+            </span>
             <span style="font-size: 10px">ID{{ question['question-id'] }}</span>
           </div>
         </v-expansion-panel-title>
         <v-expansion-panel-text>
           <div class="answer-card">
+            <template v-if="isCollection">
+              <RouterLink
+                v-if="questionsStore.getQuestionEpisode(question['question-id'])"
+                :to="{ name: 'episode', params: { id: questionsStore.getQuestionEpisode(question['question-id']) },
+                       query: { questions: question['question-id'] } }"
+              >
+                Выпуск № {{ questionsStore.getQuestionEpisode(question['question-id']) }}
+              </RouterLink>
+              <span v-else>Авторский вопрос</span>
+            </template>
+            <a
+              v-if="questionVideos[question['question-id']]"
+              :href="questionVideos[question['question-id']]?.watchUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Посмотреть видео к вопросу</a>
             <DetailItem
               v-if="hasText(question.hint1)"
               :text="String(question.hint1 ?? '')"
@@ -237,6 +307,24 @@ onMounted(() => {
         </v-expansion-panel-text>
       </v-expansion-panel>
     </v-expansion-panels>
+
+    <section v-if="episodeVideo" class="episode-video" aria-labelledby="episode-video-title">
+      <div class="episode-video-header">
+        <h2 id="episode-video-title">
+          Видео выпуска
+        </h2>
+        <a :href="episodeVideo.watchUrl" target="_blank" rel="noopener noreferrer">
+          Открыть в {{ episodeVideo.platform }}
+        </a>
+      </div>
+      <iframe
+        :src="episodeVideo.embedUrl"
+        :title="'Выпуск № ' + episodeId + ' на ' + episodeVideo.platform"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="encrypted-media; fullscreen; picture-in-picture"
+      />
+    </section>
   </section>
 </template>
 
@@ -256,6 +344,43 @@ onMounted(() => {
   margin-left: 16px;
   padding-bottom: 20px;
   border-bottom: 1px solid rgba(var(--v-theme-primary), 0.35);
+}
+
+.episode-heading {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.episode-title {
+  grid-column: 2;
+  grid-row: 1;
+  text-align: center;
+}
+
+.collection-heading h1 {
+  overflow-wrap: anywhere;
+}
+
+.episode-nav {
+  grid-row: 1;
+}
+
+.episode-nav--previous {
+  grid-column: 1;
+  justify-self: start;
+}
+
+.episode-nav--next {
+  grid-column: 3;
+  justify-self: end;
+}
+
+.subtitle {
+  text-align: center;
 }
 
 .page-header h1 {
@@ -311,6 +436,11 @@ onMounted(() => {
   padding-top: 4px;
 }
 
+.panel-question :deep(.content-tags) {
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
 .question-panel {
   border: 1px solid rgba(var(--v-theme-primary), 0.22);
   border-radius: 2px !important;
@@ -321,6 +451,35 @@ onMounted(() => {
 .answer-card {
   display: grid;
   gap: 14px;
+}
+
+.episode-video {
+  width: min(100%, 960px);
+  margin: 12px auto 0;
+  display: grid;
+  gap: 12px;
+}
+
+.episode-video-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.episode-video a,
+.answer-card a {
+  color: rgb(var(--v-theme-primary));
+}
+
+.episode-video iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 200px;
+  border: 1px solid rgba(var(--v-theme-primary), 0.35);
+  background: rgb(var(--v-theme-surface));
 }
 
 .episode-alert {
@@ -343,6 +502,15 @@ onMounted(() => {
 
   .page-shell {
     padding: 10px;
+  }
+
+  .page-header {
+    margin-inline: 0;
+  }
+
+  .episode-nav {
+    padding-inline: 8px;
+    min-width: 64px;
   }
 
   .panel-title {

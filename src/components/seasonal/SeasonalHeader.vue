@@ -1,6 +1,6 @@
 <script setup lang="ts">
 defineProps<{
-  variant: 'episode' | 'rules';
+  variant: 'episode' | 'rules' | 'collection';
 }>();
 </script>
 
@@ -27,6 +27,7 @@ defineProps<{
 }
 
 .new-year-theme .seasonal-header--episode::after {
+  right: 94px;
   width: min(32%, 360px);
   height: 120px;
   background-image: url('../../assets/seasonal/episode.webp');
@@ -46,8 +47,9 @@ defineProps<{
 
 @media (max-width: 900px) {
   .new-year-theme .seasonal-header--episode::after {
-    width: 36%;
-    height: 62px;
+    right: 4px;
+    width: 70px;
+    height: 34px;
   }
 
   .new-year-theme .seasonal-header--rules::after {

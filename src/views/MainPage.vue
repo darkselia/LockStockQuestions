@@ -6,21 +6,31 @@ import { useStructuredData } from '@/composables/useStructuredData';
 import { buildAbsoluteUrl, DEFAULT_DESCRIPTION, SITE_NAME } from '@/constants/seo';
 import { useQuestionsStore } from '@/stores/questions';
 import Card from '@/components/InfoCard.vue';
+import CollectionCard from '@/components/CollectionCard.vue';
+import ContentTags from '@/components/ContentTags.vue';
+import adultIcon from '@/assets/tags/adult.svg';
+import newYearIcon from '@/assets/tags/new-year.svg';
 
 const router = useRouter();
 const questionsStore = useQuestionsStore();
+const collectionSummaries = computed(() => Object.entries(questionsStore.collections).map(([ id, collection ]) => ({
+  id,
+  title: collection.title,
+  newYear: id === 'new-year',
+  questionCount: collection.questionIds.length,
+  adult: questionsStore.getCollectionQuestions(id).some(question => question.tags?.includes('adult')),
+})));
 const episodeSummaries = computed(() => {
   const dictionary = questionsStore.allQuestions;
   if (!dictionary) {
     return [];
   }
 
-  return Object.entries(dictionary)
-    .map(([ id, entries ]) => ({
-      id,
-      questionCount: entries.length,
-    }))
-    .sort((a, b) => Number(a.id || 0) - Number(b.id || 0));
+  return questionsStore.episodeIds.map(id => ({
+    id,
+    questionCount: dictionary[id]?.length ?? 0,
+    tags: questionsStore.getEpisodeTags(id),
+  }));
 });
 
 const metadata = computed(() => {
@@ -155,6 +165,10 @@ function handleRandom(type: 'episode' | 'question') {
             <div>
               <h2>Выпуски</h2>
               <p>Выберите номер, чтобы открыть вопросы конкретного выпуска шоу. </p>
+              <p v-if="episodeSummaries.some(episode => episode.tags.length)" class="episode-tag-legend">
+                <span><img :src="adultIcon" alt="18+" width="22" height="19"> Есть вопросы для взрослых</span>
+                <span><img :src="newYearIcon" alt="" width="22" height="19"> Новогодний выпуск</span>
+              </p>
             </div>
             <div class="random-buttons">
               <v-btn
@@ -187,10 +201,23 @@ function handleRandom(type: 'episode' | 'question') {
             >
               <span class="episode-number">{{ episode.id }}</span>
               <span class="episode-count">{{ episode.questionCount }} вопросов</span>
+              <ContentTags :tags="episode.tags" class="episode-tags" episode />
             </RouterLink>
           </div>
         </section>
       </section>
+    </div>
+  </section>
+  <section v-if="collectionSummaries.length" id="collections" class="content-wrapper collections-block">
+    <div class="episodes-header">
+      <h2>Подборки</h2>
+    </div>
+    <div class="episode-grid collection-grid">
+      <CollectionCard
+        v-for="collection in collectionSummaries"
+        :key="collection.id"
+        v-bind="collection"
+      />
     </div>
   </section>
 </template>
@@ -257,6 +284,10 @@ function handleRandom(type: 'episode' | 'question') {
   gap: 20px;
 }
 
+.content-wrapper.collections-block {
+  padding-bottom: 48px;
+}
+
 .alert {
   border-radius: 2px;
 }
@@ -311,10 +342,14 @@ function handleRandom(type: 'episode' | 'question') {
   gap: 16px;
 }
 
+.episode-grid.collection-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+}
+
 .episode-card {
   position: relative;
   overflow: hidden;
-  padding: 20px;
+  padding: 30px 20px 15px;
   border-radius: 3px;
   border: 1px solid rgba(var(--v-theme-primary), 0.45);
   background: linear-gradient(145deg, rgb(var(--v-theme-surface)), rgb(var(--v-theme-background)));
@@ -328,6 +363,26 @@ function handleRandom(type: 'episode' | 'question') {
   inset 0 0 0 5px rgb(var(--v-theme-background)),
   inset 0 0 0 6px rgba(var(--v-theme-primary), 0.16);
   transition: all 0.3s ease;
+}
+
+.episode-tags {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.episodes-header .episode-tag-legend {
+  margin-top: 8px;
+  font-size: 0.875rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+
+.episode-tag-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .episode-card:hover {
