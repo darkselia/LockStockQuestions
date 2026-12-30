@@ -1,1 +1,0 @@
-import{j as s,p as o,D as r,P as n,q as t}from"./vendor-vue-CdWkJsQ0.js";import{_ as l}from"./index-CA0b2u1m.js";const c=s({__name:"SeasonalHeader",props:{variant:{}},setup(a){return(e,d)=>(t(),o("header",{class:r([`seasonal-header--${a.variant}`,"seasonal-header"])},[n(e.$slots,"default",{},void 0)],2))}}),m=l(c,[["__scopeId","data-v-ae4a68bb"]]);export{m as S};

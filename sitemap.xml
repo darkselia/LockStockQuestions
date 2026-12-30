@@ -2,103 +2,205 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
       <loc>https://lockstock-fanvault.darkselia.ru/</loc>
-      <lastmod>2026-12-29T21:01:47.769Z</lastmod>
+      <lastmod>2026-12-30T17:54:31.861Z</lastmod>
       <changefreq>weekly</changefreq>
       <priority>1.0</priority>
     </url>
     <url>
+      <loc>https://lockstock-fanvault.darkselia.ru/collection/authors</loc>
+      <lastmod>2026-12-30T17:54:31.861Z</lastmod>
+      <changefreq>weekly</changefreq>
+      <priority>0.8</priority>
+    </url>
+    <url>
+      <loc>https://lockstock-fanvault.darkselia.ru/collection/movie-and-series</loc>
+      <lastmod>2026-12-30T17:54:31.861Z</lastmod>
+      <changefreq>weekly</changefreq>
+      <priority>0.8</priority>
+    </url>
+    <url>
+      <loc>https://lockstock-fanvault.darkselia.ru/collection/new-year</loc>
+      <lastmod>2026-12-30T17:54:31.861Z</lastmod>
+      <changefreq>weekly</changefreq>
+      <priority>0.8</priority>
+    </url>
+    <url>
+      <loc>https://lockstock-fanvault.darkselia.ru/collection/sport</loc>
+      <lastmod>2026-12-30T17:54:31.861Z</lastmod>
+      <changefreq>weekly</changefreq>
+      <priority>0.8</priority>
+    </url>
+    <url>
+      <loc>https://lockstock-fanvault.darkselia.ru/collection/strange-records</loc>
+      <lastmod>2026-12-30T17:54:31.861Z</lastmod>
+      <changefreq>weekly</changefreq>
+      <priority>0.8</priority>
+    </url>
+    <url>
       <loc>https://lockstock-fanvault.darkselia.ru/episode/1</loc>
-      <lastmod>2026-12-29T21:01:47.769Z</lastmod>
+      <lastmod>2026-12-30T17:54:31.861Z</lastmod>
       <changefreq>weekly</changefreq>
       <priority>0.8</priority>
     </url>
     <url>
       <loc>https://lockstock-fanvault.darkselia.ru/episode/2</loc>
-      <lastmod>2026-12-29T21:01:47.769Z</lastmod>
+      <lastmod>2026-12-30T17:54:31.861Z</lastmod>
+      <changefreq>weekly</changefreq>
+      <priority>0.8</priority>
+    </url>
+    <url>
+      <loc>https://lockstock-fanvault.darkselia.ru/episode/3</loc>
+      <lastmod>2026-12-30T17:54:31.861Z</lastmod>
+      <changefreq>weekly</changefreq>
+      <priority>0.8</priority>
+    </url>
+    <url>
+      <loc>https://lockstock-fanvault.darkselia.ru/episode/7</loc>
+      <lastmod>2026-12-30T17:54:31.861Z</lastmod>
+      <changefreq>weekly</changefreq>
+      <priority>0.8</priority>
+    </url>
+    <url>
+      <loc>https://lockstock-fanvault.darkselia.ru/episode/8</loc>
+      <lastmod>2026-12-30T17:54:31.861Z</lastmod>
+      <changefreq>weekly</changefreq>
+      <priority>0.8</priority>
+    </url>
+    <url>
+      <loc>https://lockstock-fanvault.darkselia.ru/episode/9</loc>
+      <lastmod>2026-12-30T17:54:31.861Z</lastmod>
+      <changefreq>weekly</changefreq>
+      <priority>0.8</priority>
+    </url>
+    <url>
+      <loc>https://lockstock-fanvault.darkselia.ru/episode/10</loc>
+      <lastmod>2026-12-30T17:54:31.861Z</lastmod>
+      <changefreq>weekly</changefreq>
+      <priority>0.8</priority>
+    </url>
+    <url>
+      <loc>https://lockstock-fanvault.darkselia.ru/episode/11</loc>
+      <lastmod>2026-12-30T17:54:31.861Z</lastmod>
+      <changefreq>weekly</changefreq>
+      <priority>0.8</priority>
+    </url>
+    <url>
+      <loc>https://lockstock-fanvault.darkselia.ru/episode/12</loc>
+      <lastmod>2026-12-30T17:54:31.861Z</lastmod>
+      <changefreq>weekly</changefreq>
+      <priority>0.8</priority>
+    </url>
+    <url>
+      <loc>https://lockstock-fanvault.darkselia.ru/episode/13</loc>
+      <lastmod>2026-12-30T17:54:31.861Z</lastmod>
+      <changefreq>weekly</changefreq>
+      <priority>0.8</priority>
+    </url>
+    <url>
+      <loc>https://lockstock-fanvault.darkselia.ru/episode/14</loc>
+      <lastmod>2026-12-30T17:54:31.861Z</lastmod>
+      <changefreq>weekly</changefreq>
+      <priority>0.8</priority>
+    </url>
+    <url>
+      <loc>https://lockstock-fanvault.darkselia.ru/episode/15</loc>
+      <lastmod>2026-12-30T17:54:31.861Z</lastmod>
       <changefreq>weekly</changefreq>
       <priority>0.8</priority>
     </url>
     <url>
       <loc>https://lockstock-fanvault.darkselia.ru/episode/16</loc>
-      <lastmod>2026-12-29T21:01:47.769Z</lastmod>
+      <lastmod>2026-12-30T17:54:31.861Z</lastmod>
       <changefreq>weekly</changefreq>
       <priority>0.8</priority>
     </url>
     <url>
       <loc>https://lockstock-fanvault.darkselia.ru/episode/17</loc>
-      <lastmod>2026-12-29T21:01:47.769Z</lastmod>
+      <lastmod>2026-12-30T17:54:31.861Z</lastmod>
+      <changefreq>weekly</changefreq>
+      <priority>0.8</priority>
+    </url>
+    <url>
+      <loc>https://lockstock-fanvault.darkselia.ru/episode/18</loc>
+      <lastmod>2026-12-30T17:54:31.861Z</lastmod>
       <changefreq>weekly</changefreq>
       <priority>0.8</priority>
     </url>
     <url>
       <loc>https://lockstock-fanvault.darkselia.ru/episode/20</loc>
-      <lastmod>2026-12-29T21:01:47.769Z</lastmod>
+      <lastmod>2026-12-30T17:54:31.861Z</lastmod>
       <changefreq>weekly</changefreq>
       <priority>0.8</priority>
     </url>
     <url>
       <loc>https://lockstock-fanvault.darkselia.ru/episode/21</loc>
-      <lastmod>2026-12-29T21:01:47.769Z</lastmod>
+      <lastmod>2026-12-30T17:54:31.861Z</lastmod>
       <changefreq>weekly</changefreq>
       <priority>0.8</priority>
     </url>
     <url>
       <loc>https://lockstock-fanvault.darkselia.ru/episode/22</loc>
-      <lastmod>2026-12-29T21:01:47.769Z</lastmod>
+      <lastmod>2026-12-30T17:54:31.861Z</lastmod>
       <changefreq>weekly</changefreq>
       <priority>0.8</priority>
     </url>
     <url>
       <loc>https://lockstock-fanvault.darkselia.ru/episode/23</loc>
-      <lastmod>2026-12-29T21:01:47.769Z</lastmod>
+      <lastmod>2026-12-30T17:54:31.861Z</lastmod>
       <changefreq>weekly</changefreq>
       <priority>0.8</priority>
     </url>
     <url>
       <loc>https://lockstock-fanvault.darkselia.ru/episode/24</loc>
-      <lastmod>2026-12-29T21:01:47.769Z</lastmod>
+      <lastmod>2026-12-30T17:54:31.861Z</lastmod>
       <changefreq>weekly</changefreq>
       <priority>0.8</priority>
     </url>
     <url>
       <loc>https://lockstock-fanvault.darkselia.ru/episode/26</loc>
-      <lastmod>2026-12-29T21:01:47.769Z</lastmod>
+      <lastmod>2026-12-30T17:54:31.861Z</lastmod>
       <changefreq>weekly</changefreq>
       <priority>0.8</priority>
     </url>
     <url>
       <loc>https://lockstock-fanvault.darkselia.ru/episode/27</loc>
-      <lastmod>2026-12-29T21:01:47.769Z</lastmod>
+      <lastmod>2026-12-30T17:54:31.861Z</lastmod>
       <changefreq>weekly</changefreq>
       <priority>0.8</priority>
     </url>
     <url>
       <loc>https://lockstock-fanvault.darkselia.ru/episode/28</loc>
-      <lastmod>2026-12-29T21:01:47.769Z</lastmod>
+      <lastmod>2026-12-30T17:54:31.861Z</lastmod>
       <changefreq>weekly</changefreq>
       <priority>0.8</priority>
     </url>
     <url>
       <loc>https://lockstock-fanvault.darkselia.ru/episode/29</loc>
-      <lastmod>2026-12-29T21:01:47.769Z</lastmod>
+      <lastmod>2026-12-30T17:54:31.861Z</lastmod>
       <changefreq>weekly</changefreq>
       <priority>0.8</priority>
     </url>
     <url>
       <loc>https://lockstock-fanvault.darkselia.ru/episode/30</loc>
-      <lastmod>2026-12-29T21:01:47.769Z</lastmod>
+      <lastmod>2026-12-30T17:54:31.861Z</lastmod>
       <changefreq>weekly</changefreq>
       <priority>0.8</priority>
     </url>
     <url>
       <loc>https://lockstock-fanvault.darkselia.ru/episode/31</loc>
-      <lastmod>2026-12-29T21:01:47.769Z</lastmod>
+      <lastmod>2026-12-30T17:54:31.861Z</lastmod>
+      <changefreq>weekly</changefreq>
+      <priority>0.8</priority>
+    </url>
+    <url>
+      <loc>https://lockstock-fanvault.darkselia.ru/episode/33</loc>
+      <lastmod>2026-12-30T17:54:31.861Z</lastmod>
       <changefreq>weekly</changefreq>
       <priority>0.8</priority>
     </url>
     <url>
       <loc>https://lockstock-fanvault.darkselia.ru/rules</loc>
-      <lastmod>2026-12-29T21:01:47.769Z</lastmod>
+      <lastmod>2026-12-30T17:54:31.861Z</lastmod>
       <changefreq>weekly</changefreq>
       <priority>0.8</priority>
     </url>
