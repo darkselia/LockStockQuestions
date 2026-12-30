@@ -52,7 +52,9 @@ onBeforeUnmount(() => {
     <Garland v-if="newYear" />
     <Snowfall v-if="newYear" />
     <v-main id="main-content" tag="main">
-      <RouterView />
+      <RouterView v-slot="{ Component, route }">
+        <component :is="Component" :key="route.path" />
+      </RouterView>
     </v-main>
     <PageFooter />
   </v-app>

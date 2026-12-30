@@ -3,14 +3,14 @@ import { test } from 'node:test';
 import { isNewYearEnabled } from '../src/utils/newYear.ts';
 
 test('automatic mode includes Dec 20 through Jan 14 across the year boundary', () => {
-  for (const [date, expected] of [
-    [new Date(2026, 11, 19, 23, 59), false],
-    [new Date(2026, 11, 20), true],
-    [new Date(2026, 11, 31), true],
-    [new Date(2027, 0, 1), true],
-    [new Date(2027, 0, 14, 23, 59), true],
-    [new Date(2027, 0, 15), false],
-    [new Date(2027, 6, 1), false],
+  for (const [ date, expected ] of [
+    [ new Date(2026, 11, 19, 23, 59), false ],
+    [ new Date(2026, 11, 20), true ],
+    [ new Date(2026, 11, 31), true ],
+    [ new Date(2027, 0, 1), true ],
+    [ new Date(2027, 0, 14, 23, 59), true ],
+    [ new Date(2027, 0, 15), false ],
+    [ new Date(2027, 6, 1), false ],
   ]) {
     assert.equal(isNewYearEnabled(date), expected);
   }
