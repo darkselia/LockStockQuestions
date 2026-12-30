@@ -10,7 +10,7 @@
     "build-only": "vite build",
     "postbuild-only": "npm run sitemap",
     "type-check": "vue-tsc --build --force",
-    "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --fix --ignore-path .gitignore",
+    "lint": "eslint . --fix",
     "sitemap": "node ./scripts/generate-sitemap.mjs"
   },
   "dependencies": {
@@ -21,6 +21,7 @@
     "vuetify": "^3.11.8"
   },
   "devDependencies": {
+    "@eslint/js": "9.39.2",
     "@rushstack/eslint-patch": "^1.15.0",
     "@tsconfig/node20": "^20.1.9",
     "@types/node": "^25.2.1",
@@ -29,6 +30,7 @@
     "@vue/tsconfig": "^0.8.1",
     "eslint": "9.39.2",
     "eslint-plugin-vue": "^9.33.0",
+    "globals": "^14.0.0",
     "npm-run-all2": "^8.0.4",
     "typescript": "^5.9.3",
     "vite": "^7.3.1",

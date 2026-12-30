@@ -25,8 +25,8 @@ export default defineConfig({
             if (id.includes('lodash')) return 'vendor-lodash';
             return 'vendor';
           }
-        }
-      }
-    }
-  }
+        },
+      },
+    },
+  },
 });

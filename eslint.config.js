@@ -1,19 +1,9 @@
-/* eslint-env node */
+import js from '@eslint/js';
+import globals from 'globals';
+import vue from 'eslint-plugin-vue';
+import { defineConfigWithVueTs, vueTsConfigs } from '@vue/eslint-config-typescript';
 
-module.exports = {
-  root: true,
-  extends: [
-    'plugin:vue/vue3-essential',
-    'eslint:recommended',
-    'plugin:vue/vue3-recommended',
-    'plugin:@typescript-eslint/recommended',
-  ],
-  parser: 'vue-eslint-parser',
-  parserOptions: {
-    parser: '@typescript-eslint/parser',
-    ecmaVersion: 'latest',
-    sourceType: 'module',
-  },
+const projectStyle = {
   rules: {
 
     // ESLint
@@ -55,6 +45,7 @@ module.exports = {
         afterBlockComment: false,
         beforeLineComment: true,
         afterLineComment: false,
+        allowBlockStart: true,
       },
     ],
     'lines-between-class-members': [
@@ -72,7 +63,7 @@ module.exports = {
     'no-extra-parens': [
       'warn',
       'all',
-      { nestedBinaryExpressions: false, ignoreJSX: 'multi-line' },
+      { nestedBinaryExpressions: false, ignoreJSX: 'multi-line', enforceForArrowConditionals: false },
     ],
     'no-extra-semi': ['warn'],
     'no-floating-decimal': ['off'],
@@ -145,3 +136,31 @@ module.exports = {
     'vue/html-self-closing': 'off',
   },
 };
+
+export default defineConfigWithVueTs(
+  {
+    ignores: [
+      '**/env.d.ts',
+      '**/dist/',
+      '**/dist-ssr/',
+      '**/coverage/',
+      '.idea/',
+      '.playwright-cli/',
+      'cypress/videos/',
+      'cypress/screenshots/',
+      'public/исходники/',
+    ],
+  },
+  js.configs.recommended,
+  vue.configs['flat/recommended'],
+  vueTsConfigs.recommended,
+  {
+    files: [ '*.{js,mjs,cjs,ts,mts,cts}', '{scripts,tests}/**/*.{js,mjs,cjs,ts,mts,cts}' ],
+    languageOptions: { globals: globals.node },
+  },
+  {
+    files: ['src/**/*.{vue,js,jsx,ts,tsx}'],
+    languageOptions: { globals: globals.browser },
+  },
+  projectStyle,
+);
